@@ -1,10 +1,20 @@
-import SectionPlaceholder from "../components/SectionPlaceholder";
+import WorkloadConfigurationForm from "../components/WorkloadConfigurationForm";
 
 export default function WorkloadConfigurationPage() {
   return (
-    <SectionPlaceholder
-      title="Workload Configuration"
-      description="Workload inputs will provide context for future service-model and cost analysis."
-    />
+    <>
+      <div className="page-heading">
+        <div>
+          <p className="page-kicker">CloudWise / Workspace</p>
+          <h1>Workload Configuration</h1>
+          <p className="page-description">
+            Describe expected demand and infrastructure constraints. These
+            inputs are collected for later stages; no recommendations or cost
+            estimates are generated.
+          </p>
+        </div>
+      </div>
+      <WorkloadConfigurationForm />
+    </>
   );
 }

@@ -1,8 +1,9 @@
 "# CloudWise
 
-A Service-Model and Cost Advisor. The current interface is a visual prototype:
-dashboard values are examples, and recommendations, estimates, simulations,
-and scenario storage are not implemented.
+A Service-Model and Cost Advisor. The workload configuration page collects
+user-entered inputs and displays a review summary. Dashboard values are examples;
+recommendations, cost estimates, simulations, and scenario storage are not
+implemented.
 
 ## Getting started
 
@@ -23,6 +24,8 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
   current-section header.
 - `src/app/components/SectionPlaceholder.js` renders the not-yet-implemented
   section pages.
+- `src/app/components/WorkloadConfigurationForm.js` manages the workload form,
+  traffic templates, validation, and review summary.
 - `src/app/globals.css` contains the color variables, dashboard layout, tables,
   and responsive styles.
 - Route folders under `src/app/` contain Workload Configuration,
