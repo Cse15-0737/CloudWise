@@ -62,7 +62,7 @@ export default function CloudWiseShell({ children }) {
         </div>
 
         <p className="nav-caption">Workspace</p>
-        <nav aria-label="Main navigation">
+        <nav className="sidebar-nav" aria-label="Main navigation">
           <ul className="nav-list">
             {sections.map((section) => (
               <li key={section.href}>
