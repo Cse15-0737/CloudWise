@@ -13,8 +13,9 @@ export default function Home() {
       </div>
 
       <p className="demo-notice">
-        Demonstration values only. No cloud recommendations, cost estimates, or
-        scaling results are calculated.
+        The overview values are demonstrations. Rule-based model guidance is
+        available after a workload review; cost estimates and scaling results
+        are not calculated.
       </p>
 
       <section className="metrics-grid" aria-label="Sample overview values">
@@ -99,7 +100,8 @@ export default function Home() {
             </table>
           </div>
           <p className="table-note">
-            Example selections only; no recommendation logic is active.
+            Overview selections are examples. Review your workload for
+            rule-based model recommendations.
           </p>
         </section>
 

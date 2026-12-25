@@ -1,10 +1,5 @@
-import SectionPlaceholder from "../components/SectionPlaceholder";
+import RecommendationsView from "../components/RecommendationsView";
 
 export default function RecommendationsPage() {
-  return (
-    <SectionPlaceholder
-      title="Recommendations"
-      description="Service-model and deployment-model guidance will be shown here when decision logic is implemented."
-    />
-  );
+  return <RecommendationsView />;
 }

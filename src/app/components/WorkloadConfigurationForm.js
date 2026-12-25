@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
+import { WORKLOAD_STORAGE_KEY } from "../lib/recommendations";
 
 const HOURS = Array.from({ length: 24 }, (_, hour) => {
   return `${String(hour).padStart(2, "0")}:00`;
@@ -24,6 +26,8 @@ function getValidationErrors({
   monthlyTransferGb,
   osControl,
   campusData,
+  softwareType,
+  deploymentScope,
 }) {
   const errors = {};
 
@@ -72,6 +76,14 @@ function getValidationErrors({
     errors.campusData = "Select Yes or No.";
   }
 
+  if (!softwareType) {
+    errors.softwareType = "Select a software type.";
+  }
+
+  if (!deploymentScope) {
+    errors.deploymentScope = "Select an infrastructure use.";
+  }
+
   return errors;
 }
 
@@ -85,6 +97,15 @@ function FieldError({ id, children }) {
       {children}
     </span>
   );
+}
+
+function removeSavedWorkload() {
+  try {
+    window.sessionStorage.removeItem(WORKLOAD_STORAGE_KEY);
+    return "";
+  } catch {
+    return "Could not clear the previous reviewed workload from this browser session.";
+  }
 }
 
 function SummaryTable({ values }) {
@@ -118,8 +139,15 @@ export default function WorkloadConfigurationForm() {
   const [monthlyTransferGb, setMonthlyTransferGb] = useState("");
   const [osControl, setOsControl] = useState("");
   const [campusData, setCampusData] = useState("");
+  const [softwareType, setSoftwareType] = useState("");
+  const [deploymentScope, setDeploymentScope] = useState("");
   const [errors, setErrors] = useState({});
+  const [storageError, setStorageError] = useState("");
   const [showReview, setShowReview] = useState(false);
+
+  function invalidateSavedWorkload() {
+    setStorageError(removeSavedWorkload());
+  }
 
   function clearError(field) {
     setErrors((currentErrors) => {
@@ -134,6 +162,7 @@ export default function WorkloadConfigurationForm() {
   }
 
   function handleTemplateChange(event) {
+    invalidateSavedWorkload();
     const selectedTemplate = event.target.value;
     setTemplate(selectedTemplate);
 
@@ -154,6 +183,7 @@ export default function WorkloadConfigurationForm() {
   }
 
   function updateHourlyTraffic(index, value) {
+    invalidateSavedWorkload();
     setHourlyTraffic((currentValues) => {
       const nextValues = [...currentValues];
       nextValues[index] = value;
@@ -164,6 +194,7 @@ export default function WorkloadConfigurationForm() {
   }
 
   function resetForm() {
+    setStorageError(removeSavedWorkload());
     setExpectedUsers("");
     setTemplate("custom");
     setHourlyTraffic(Array(24).fill(""));
@@ -171,12 +202,20 @@ export default function WorkloadConfigurationForm() {
     setMonthlyTransferGb("");
     setOsControl("");
     setCampusData("");
+    setSoftwareType("");
+    setDeploymentScope("");
     setErrors({});
     setShowReview(false);
   }
 
   function handleSubmit(event) {
     event.preventDefault();
+    const clearError = removeSavedWorkload();
+    setStorageError(clearError);
+    if (clearError) {
+      return;
+    }
+
     const nextErrors = getValidationErrors({
       expectedUsers,
       hourlyTraffic,
@@ -184,11 +223,35 @@ export default function WorkloadConfigurationForm() {
       monthlyTransferGb,
       osControl,
       campusData,
+      softwareType,
+      deploymentScope,
     });
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length === 0) {
-      setShowReview(true);
+      const workload = {
+        expectedUsers,
+        hourlyTraffic,
+        storageGb,
+        monthlyTransferGb,
+        osControl,
+        campusData,
+        softwareType,
+        deploymentScope,
+        trafficTemplate: template,
+      };
+
+      try {
+        window.sessionStorage.setItem(
+          WORKLOAD_STORAGE_KEY,
+          JSON.stringify(workload),
+        );
+        setShowReview(true);
+      } catch {
+        setStorageError(
+          "Could not save this reviewed workload in the browser session. Check browser storage settings and try again.",
+        );
+      }
     }
   }
 
@@ -216,6 +279,26 @@ export default function WorkloadConfigurationForm() {
                 : template === "college-erp"
                   ? "College ERP"
                   : "Food Delivery"}
+            </dd>
+          </div>
+          <div>
+            <dt>Software type</dt>
+            <dd>
+              {softwareType === "custom-application"
+                ? "Develop a custom application"
+                : "Use existing ready-made software"}
+            </dd>
+          </div>
+          <div>
+            <dt>Infrastructure use</dt>
+            <dd>
+              {deploymentScope === "general-public"
+                ? "General public access"
+                : deploymentScope === "dedicated-organisation"
+                  ? "Dedicated use by one organisation"
+                  : deploymentScope === "public-and-protected"
+                    ? "Public-facing application with protected internal data"
+                    : "Shared by multiple institutions"}
             </dd>
           </div>
           <div>
@@ -249,6 +332,12 @@ export default function WorkloadConfigurationForm() {
         <SummaryTable values={hourlyTraffic} />
 
         <div className="form-actions">
+          <Link
+            className="form-button form-button-secondary"
+            href="/recommendations"
+          >
+            View Recommendations
+          </Link>
           <button
             className="form-button form-button-primary"
             type="button"
@@ -273,6 +362,11 @@ export default function WorkloadConfigurationForm() {
       {Object.keys(errors).length > 0 && (
         <p className="form-error-summary" role="alert">
           Correct the highlighted fields before reviewing this workload.
+        </p>
+      )}
+      {storageError && (
+        <p className="form-error-summary" role="alert">
+          {storageError}
         </p>
       )}
 
@@ -300,6 +394,7 @@ export default function WorkloadConfigurationForm() {
               inputMode="numeric"
               value={expectedUsers}
               onChange={(event) => {
+                invalidateSavedWorkload();
                 setExpectedUsers(event.target.value);
                 clearError("expectedUsers");
               }}
@@ -310,6 +405,39 @@ export default function WorkloadConfigurationForm() {
             />
             <FieldError id="expected-users-error">
               {errors.expectedUsers}
+            </FieldError>
+          </div>
+          <div className="form-field">
+            <label htmlFor="software-type">What type of software do you need?</label>
+            <p className="field-help">
+              Choose whether you will develop the software or use a ready-made
+              product.
+            </p>
+            <select
+              className="form-control"
+              id="software-type"
+              required
+              value={softwareType}
+              onChange={(event) => {
+                invalidateSavedWorkload();
+                setSoftwareType(event.target.value);
+                clearError("softwareType");
+              }}
+              aria-invalid={Boolean(errors.softwareType)}
+              aria-describedby={
+                errors.softwareType ? "software-type-error" : undefined
+              }
+            >
+              <option value="">Select a software type</option>
+              <option value="custom-application">
+                Develop a custom application
+              </option>
+              <option value="ready-made-software">
+                Use existing ready-made software
+              </option>
+            </select>
+            <FieldError id="software-type-error">
+              {errors.softwareType}
             </FieldError>
           </div>
         </div>
@@ -414,6 +542,7 @@ export default function WorkloadConfigurationForm() {
               inputMode="decimal"
               value={storageGb}
               onChange={(event) => {
+                invalidateSavedWorkload();
                 setStorageGb(event.target.value);
                 clearError("storageGb");
               }}
@@ -439,6 +568,7 @@ export default function WorkloadConfigurationForm() {
               inputMode="decimal"
               value={monthlyTransferGb}
               onChange={(event) => {
+                invalidateSavedWorkload();
                 setMonthlyTransferGb(event.target.value);
                 clearError("monthlyTransferGb");
               }}
@@ -462,6 +592,47 @@ export default function WorkloadConfigurationForm() {
           </div>
           <span className="form-status">Select Yes or No</span>
         </div>
+        <div className="form-section-content">
+          <div className="form-field template-field">
+            <label htmlFor="deployment-scope">
+              How will this infrastructure be used?
+            </label>
+            <p className="field-help">
+              Select the closest match for who uses the infrastructure and how
+              the application is exposed.
+            </p>
+            <select
+              className="form-control"
+              id="deployment-scope"
+              required
+              value={deploymentScope}
+              onChange={(event) => {
+                invalidateSavedWorkload();
+                setDeploymentScope(event.target.value);
+                clearError("deploymentScope");
+              }}
+              aria-invalid={Boolean(errors.deploymentScope)}
+              aria-describedby={
+                errors.deploymentScope ? "deployment-scope-error" : undefined
+              }
+            >
+              <option value="">Select an infrastructure use</option>
+              <option value="general-public">General public access</option>
+              <option value="dedicated-organisation">
+                Dedicated use by one organisation
+              </option>
+              <option value="public-and-protected">
+                Public-facing application with protected internal data
+              </option>
+              <option value="shared-institutions">
+                Shared by multiple institutions
+              </option>
+            </select>
+            <FieldError id="deployment-scope-error">
+              {errors.deploymentScope}
+            </FieldError>
+          </div>
+        </div>
         <div className="form-fields-grid">
           <fieldset className="choice-field">
             <legend>Does the application require OS-level control?</legend>
@@ -475,6 +646,7 @@ export default function WorkloadConfigurationForm() {
                     required
                     checked={osControl === choice}
                     onChange={(event) => {
+                      invalidateSavedWorkload();
                       setOsControl(event.target.value);
                       clearError("osControl");
                     }}
@@ -501,6 +673,7 @@ export default function WorkloadConfigurationForm() {
                     required
                     checked={campusData === choice}
                     onChange={(event) => {
+                      invalidateSavedWorkload();
                       setCampusData(event.target.value);
                       clearError("campusData");
                     }}
