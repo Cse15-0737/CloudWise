@@ -9,8 +9,7 @@ export default function WorkloadConfigurationPage() {
           <h1>Workload Configuration</h1>
           <p className="page-description">
             Describe expected demand and infrastructure constraints. These
-            inputs guide transparent model recommendations; cost estimates are
-            not generated.
+            inputs guide recommendations and simulated cost estimates.
           </p>
         </div>
       </div>

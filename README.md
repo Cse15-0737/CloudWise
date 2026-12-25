@@ -2,9 +2,10 @@
 
 A Service-Model and Cost Advisor. The workload configuration page collects
 user-entered inputs and displays a review summary. Recommendations use
-explainable rules over the reviewed input and are kept in the current browser
-session. Dashboard values remain examples; cost estimates, simulations, and
-scenario storage are not implemented.
+explainable rules, and the Cost Analysis page calculates simulated monthly
+estimates from the fictional ABES Cloud rate card. Reviewed inputs remain in
+the current browser session. Dashboard values remain examples; auto-scaling
+simulations and scenario storage are not implemented.
 
 ## Getting started
 
@@ -31,6 +32,12 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
   presents the selected models, reasons, alternatives, and any conflict warning.
 - `src/app/lib/recommendations.js` validates reviewed data and contains the
   service-model and deployment-model decision rules.
+- `src/app/components/CostAnalysisView.js` reads the same reviewed workload and
+  displays the five monthly cost estimates and calculation breakdowns.
+- `src/app/lib/costCalculations.js` calculates instance counts and monthly
+  totals separately from the page presentation.
+- `src/app/lib/costRates.js` centralizes the fictional ABES Cloud rate card and
+  system assumptions used by the calculation engine.
 - `src/app/how-we-decide/page.js` documents rule priority and worked examples.
 - `src/app/globals.css` contains the color variables, dashboard layout, tables,
   and responsive styles.

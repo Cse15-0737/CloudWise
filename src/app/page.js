@@ -14,8 +14,8 @@ export default function Home() {
 
       <p className="demo-notice">
         The overview values are demonstrations. Rule-based model guidance is
-        available after a workload review; cost estimates and scaling results
-        are not calculated.
+        available after a workload review. Workload-based cost estimates use
+        the fictional rate card; scaling results are not calculated.
       </p>
 
       <section className="metrics-grid" aria-label="Sample overview values">
@@ -36,8 +36,8 @@ export default function Home() {
         </article>
         <article className="metric-block">
           <span className="metric-label">Estimated monthly cost</span>
-          <strong className="metric-value">$1,240</strong>
-          <span className="metric-note">Sample amount · not calculated</span>
+          <strong className="metric-value">—</strong>
+          <span className="metric-note">Review workload to calculate</span>
         </article>
       </section>
 
@@ -108,7 +108,7 @@ export default function Home() {
         <section className="panel panel-wide" aria-labelledby="cost-title">
           <div className="panel-header">
             <h2 id="cost-title">Cloud cost comparison preview</h2>
-            <span className="panel-index">03 / Not calculated</span>
+            <span className="panel-index">03 / Sample preview</span>
           </div>
           <div className="table-wrap">
             <table className="data-table">
@@ -139,7 +139,8 @@ export default function Home() {
             </table>
           </div>
           <p className="table-note">
-            Provider pricing and workload-based estimates are not connected.
+            This dashboard preview is sample content. Review a workload to see
+            calculations in Cost Analysis.
           </p>
         </section>
 

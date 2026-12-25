@@ -338,6 +338,12 @@ export default function WorkloadConfigurationForm() {
           >
             View Recommendations
           </Link>
+          <Link
+            className="form-button form-button-secondary"
+            href="/cost-analysis"
+          >
+            View Cost Analysis
+          </Link>
           <button
             className="form-button form-button-primary"
             type="button"

@@ -82,7 +82,7 @@ export default function CloudWiseShell({ children }) {
 
         <div className="sidebar-footer">
           <span className="sidebar-footer-label">Prototype</span>
-          Sample workspace · costs and simulations inactive
+          Sample workspace · estimates use fictional rates
         </div>
       </aside>
 
