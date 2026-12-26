@@ -1225,9 +1225,269 @@ a {
   border-top: 1px solid var(--border);
 }
 
+.simulator-results {
+  display: grid;
+  gap: 16px;
+}
+
+.simulator-result-note {
+  margin-bottom: 0;
+}
+
+.simulator-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--box-edge);
+  background: var(--white);
+}
+
+.simulator-metric {
+  min-width: 0;
+  padding: 14px 15px;
+}
+
+.simulator-metric + .simulator-metric {
+  border-left: 1px solid var(--border);
+}
+
+.simulator-metric:nth-child(5) {
+  border-left: 0;
+}
+
+.simulator-metric:nth-child(n + 5) {
+  border-top: 1px solid var(--border);
+}
+
+.simulator-metric .metric-label {
+  min-height: 0;
+  font-size: 0.63rem;
+}
+
+.simulator-metric .metric-value {
+  font-size: clamp(0.95rem, 1.4vw, 1.2rem);
+}
+
+.simulator-metric .metric-note {
+  overflow-wrap: anywhere;
+}
+
+.simulator-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.simulator-panel {
+  min-width: 0;
+  border: 1px solid var(--box-edge);
+  background: var(--white);
+}
+
+.simulator-panel-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 15px;
+  border-bottom: 1px solid var(--border);
+}
+
+.simulator-panel-header h2 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.simulator-panel-header > span {
+  color: var(--secondary-text);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  text-align: right;
+}
+
+.simulator-section-kicker {
+  margin: 0 0 5px;
+  color: var(--secondary-text);
+  font-family: var(--mono);
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.simulator-chart-panel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.sim-chart-figure {
+  min-width: 0;
+  margin: 0;
+  padding: 12px 12px 10px;
+}
+
+.sim-chart-caption {
+  margin: 0 0 5px;
+  color: var(--secondary-text);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.sim-chart-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.sim-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.sim-chart-gridline {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.sim-chart-axis {
+  stroke: var(--dark-text);
+  stroke-width: 1;
+}
+
+.sim-chart-tick {
+  fill: var(--secondary-text);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.sim-chart-axis-label {
+  fill: var(--dark-text);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.sim-chart-line {
+  fill: none;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.sim-chart-traffic-line,
+.sim-chart-active-line {
+  stroke: #b39320;
+}
+
+.sim-chart-required-line {
+  stroke: var(--black);
+}
+
+.sim-chart-fixed-line {
+  stroke: var(--secondary-text);
+  stroke-dasharray: 6 4;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.sim-chart-traffic-point,
+.sim-chart-active-point {
+  fill: #b39320;
+  stroke: var(--white);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.sim-chart-required-point {
+  fill: var(--black);
+  stroke: var(--white);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.sim-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 7px 4px 0;
+  color: var(--secondary-text);
+  font-size: 0.7rem;
+}
+
+.sim-chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sim-legend-swatch {
+  display: inline-block;
+  width: 17px;
+  height: 2px;
+  background: var(--black);
+}
+
+.sim-legend-traffic,
+.sim-legend-active {
+  background: #b39320;
+}
+
+.sim-legend-fixed {
+  background: var(--secondary-text);
+}
+
+.simulator-hourly-table,
+.simulator-event-table,
+.simulator-breach-table,
+.simulator-cost-table {
+  min-width: 790px;
+}
+
+.simulator-hourly-table th[scope="row"],
+.simulator-event-table th[scope="row"],
+.simulator-breach-table th[scope="row"],
+.simulator-cost-table th[scope="row"] {
+  white-space: nowrap;
+}
+
+.simulator-breach-row th,
+.simulator-breach-row td {
+  background: #fbf8eb;
+}
+
+.simulator-savings-row th,
+.simulator-savings-row td {
+  background: #fbf8eb;
+  font-weight: 700;
+}
+
+.simulator-empty-note {
+  margin: 0;
+  padding: 14px 15px;
+  color: var(--secondary-text);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
 @media (max-width: 1080px) {
   .app-shell {
     grid-template-columns: 218px minmax(0, 1fr);
+  }
+
+  .simulator-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .simulator-metric:nth-child(5) {
+    border-left: 1px solid var(--border);
+  }
+
+  .simulator-metric:nth-child(4),
+  .simulator-metric:nth-child(7) {
+    border-left: 0;
+  }
+
+  .simulator-metric:nth-child(n + 4) {
+    border-top: 1px solid var(--border);
   }
 
   .cost-input-grid {
@@ -1345,6 +1605,10 @@ a {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .simulator-chart-grid {
+    grid-template-columns: 1fr;
+  }
+
   .cost-breakdown-grid {
     grid-template-columns: 1fr;
   }
@@ -1367,6 +1631,22 @@ a {
 
   .metrics-grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .simulator-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .simulator-metric:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .simulator-metric:nth-child(even) {
+    border-left: 1px solid var(--border);
+  }
+
+  .simulator-metric:nth-child(n + 3) {
+    border-top: 1px solid var(--border);
   }
 
   .metric-block {
@@ -1398,6 +1678,44 @@ a {
 
   .cost-section-heading > span {
     text-align: left;
+  }
+
+  .simulator-panel-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+  }
+
+  .simulator-panel-header > span {
+    text-align: left;
+  }
+
+  .simulator-metric {
+    padding: 12px 10px;
+  }
+
+  .simulator-metric .metric-value {
+    font-size: 0.92rem;
+  }
+
+  .simulator-metric .metric-note {
+    font-size: 0.65rem;
+  }
+
+  .sim-chart-figure {
+    padding-right: 7px;
+    padding-left: 7px;
+  }
+
+  .sim-chart-tick,
+  .sim-chart-axis-label {
+    font-size: 9px;
+  }
+
+  .sim-chart-legend {
+    gap: 7px 10px;
+    font-size: 0.65rem;
   }
 
   .cost-input-grid {

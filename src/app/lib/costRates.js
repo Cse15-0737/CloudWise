@@ -31,5 +31,8 @@ export const ABES_CLOUD_RATES = {
     minimumInstances: 1,
     monthDays: 30,
     monthlyBillingHours: 720,
+    simulationHours: 24,
+    scaleUpDelayHours: 1,
+    paasInstancesAddedPerHour: 1,
   },
 };

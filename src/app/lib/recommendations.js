@@ -1,4 +1,5 @@
 export const WORKLOAD_STORAGE_KEY = "cloudwise-reviewed-workload";
+export const WORKLOAD_UPDATED_EVENT = "cloudwise-workload-updated";
 
 const SERVICE_MODELS = {
   IaaS: {

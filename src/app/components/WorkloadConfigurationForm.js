@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { WORKLOAD_STORAGE_KEY } from "../lib/recommendations";
+import {
+  WORKLOAD_STORAGE_KEY,
+  WORKLOAD_UPDATED_EVENT,
+} from "../lib/recommendations";
 
 const HOURS = Array.from({ length: 24 }, (_, hour) => {
   return `${String(hour).padStart(2, "0")}:00`;
@@ -102,6 +105,7 @@ function FieldError({ id, children }) {
 function removeSavedWorkload() {
   try {
     window.sessionStorage.removeItem(WORKLOAD_STORAGE_KEY);
+    window.dispatchEvent(new Event(WORKLOAD_UPDATED_EVENT));
     return "";
   } catch {
     return "Could not clear the previous reviewed workload from this browser session.";
@@ -246,6 +250,7 @@ export default function WorkloadConfigurationForm() {
           WORKLOAD_STORAGE_KEY,
           JSON.stringify(workload),
         );
+        window.dispatchEvent(new Event(WORKLOAD_UPDATED_EVENT));
         setShowReview(true);
       } catch {
         setStorageError(
