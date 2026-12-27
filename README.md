@@ -265,16 +265,18 @@ details.
 
 ## Production health endpoint
 
-`GET /health` executes `SELECT 1` through the server-side Neon client. It
-returns only a generic status:
+`GET /health` executes `SELECT 1` through the server-side Neon client. Its JSON
+includes the database status, roll number, problem, and deployed commit SHA
+(`VERCEL_GIT_COMMIT_SHA` or `GITHUB_SHA`; `null` when neither is set):
 
 | HTTP status | JSON body | Meaning |
 | --- | --- | --- |
-| 200 | `{"status":"healthy"}` | The database query succeeded |
-| 503 | `{"status":"unhealthy"}` | The database is unavailable or not configured |
+| 200 | `{"status":"healthy","roll-no":"2500320100312","problem":"Problem No. 2 - CloudWise","commit":"<sha>"}` | The database query succeeded |
+| 503 | `{"status":"unhealthy","roll-no":"2500320100312","problem":"Problem No. 2 - CloudWise","commit":"<sha>"}` | The database is unavailable or not configured |
 
 The endpoint does not return database error messages, credentials, or stack
-traces.
+traces. Replace `<sha>` with `null` if neither commit environment variable is
+set.
 
 Test it locally with:
 
