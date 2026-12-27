@@ -41,6 +41,12 @@ const sections = [
     subtitle: "Scenario review and persistence workspace",
   },
   {
+    href: "/scenario-comparison",
+    label: "Scenario Comparison",
+    title: "Scenario Comparison",
+    subtitle: "Compare saved workloads, recommendations, costs, and elasticity",
+  },
+  {
     href: "/how-we-decide",
     label: "How We Decide",
     title: "How We Decide",

@@ -28,6 +28,147 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
+## REST estimate API
+
+`POST /api/estimate` is a public, stateless JSON endpoint. It runs the existing
+CloudWise recommendation, cost, and elasticity calculations in the Next.js
+server. It does not read or write Neon. Estimates use the fictional ABES Cloud
+rate card and are not real provider quotes.
+
+Send `Content-Type: application/json` and a JSON object with a `workload`
+property. Numeric fields accept numbers or numeric strings, matching the
+workload form. `osControl` and `campusData` must be actual JSON booleans.
+`softwareType` and `deploymentScope` are also required because the current
+recommendation rules use them. `trafficTemplate` is optional.
+
+```http
+### Estimate a workload
+POST http://localhost:3000/api/estimate
+Content-Type: application/json
+
+{
+  "workload": {
+    "expectedUsers": 250,
+    "hourlyTraffic": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10],
+    "storageGb": 25,
+    "monthlyTransferGb": 60,
+    "osControl": false,
+    "campusData": false,
+    "softwareType": "custom-application",
+    "deploymentScope": "general-public",
+    "trafficTemplate": "custom"
+  }
+}
+```
+
+In VS Code, save the request in a `.http` file and use the REST Client
+extension's **Send Request** action, or send the same method, URL, header, and
+body with another REST client.
+
+A successful request returns HTTP 200. The response includes selected
+recommendations and their reasons, all five cost options with compute, storage,
+transfer, and total monthly costs, an elasticity summary, and the assumptions
+used. This compact example omits the per-option formula and capacity labels and
+some rate-card detail included in the full response:
+
+```json
+{
+  "success": true,
+  "recommendations": {
+    "service": {
+      "model": "PaaS",
+      "reason": "A custom application was selected and OS-level control is not required, so a managed application platform is the closest match.",
+      "description": "Platform as a Service lets a team develop and run a custom application while the provider manages infrastructure and runtime."
+    },
+    "deployment": {
+      "model": "Public",
+      "reason": "The workload is for general public access and has no campus-only data restriction, so Public is selected.",
+      "description": "Infrastructure is hosted on public cloud resources and is suitable for general-purpose workloads.",
+      "warning": ""
+    }
+  },
+  "costs": {
+    "options": [
+      {
+        "id": "on-demand-iaas",
+        "name": "On-demand IaaS",
+        "computeCost": 2880,
+        "computeCostLabel": "Compute cost",
+        "storageCost": 50,
+        "transferCost": 300,
+        "totalMonthlyCost": 3230
+      },
+      {
+        "id": "reserved-iaas",
+        "name": "Reserved IaaS",
+        "computeCost": 1728,
+        "computeCostLabel": "Reserved compute cost",
+        "storageCost": 50,
+        "transferCost": 300,
+        "totalMonthlyCost": 2078
+      },
+      {
+        "id": "paas",
+        "name": "PaaS",
+        "computeCost": 4320,
+        "computeCostLabel": "Compute cost",
+        "storageCost": 50,
+        "transferCost": 300,
+        "totalMonthlyCost": 4670
+      },
+      {
+        "id": "saas",
+        "name": "SaaS",
+        "computeCost": 37500,
+        "computeCostLabel": "Subscription cost",
+        "storageCost": 50,
+        "transferCost": 300,
+        "totalMonthlyCost": 37850
+      },
+      {
+        "id": "on-premise",
+        "name": "On-premise",
+        "computeCost": 9666.666666666668,
+        "computeCostLabel": "Server cost",
+        "storageCost": 50,
+        "transferCost": 300,
+        "totalMonthlyCost": 10016.666666666668
+      }
+    ]
+  },
+  "elasticity": {
+    "peakTraffic": 10,
+    "peakRequiredInstances": 1,
+    "breachHours": 0,
+    "wastePercentage": 0,
+    "fixedMonthlyCost": 4320,
+    "scaledMonthlyCost": 4320,
+    "monthlySavings": 0,
+    "monthlySavingsPercentage": 0
+  },
+  "assumptions": {
+    "rateCard": "Fictional ABES Cloud",
+    "currency": "INR",
+    "monthDays": 30,
+    "monthlyBillingHours": 720,
+    "targetUtilisation": 0.7,
+    "storageRatePerGbPerMonth": 2,
+    "dataTransferOutRatePerGb": 5,
+    "reservedIaasDiscount": 0.4,
+    "elasticitySimulationHours": 24
+  }
+}
+```
+
+Invalid requests return HTTP 400 with a readable field-specific `errors` list.
+Examples include an empty body, malformed JSON, a non-positive whole-number
+`expectedUsers`, a traffic array other than 24 values, negative resource or
+traffic values, and non-boolean `osControl` / `campusData`. To keep estimates
+safe, the endpoint caps users at 10 million, traffic at 1 million requests per
+second per hour, and storage and monthly transfer at 10 million GB each.
+Unexpected calculation failures return HTTP 500 without exposing internal
+details.
+
 ## Project structure
 
 - `src/app/page.js` contains the infrastructure overview dashboard.
@@ -60,6 +201,15 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
   calculated results as a snapshot.
 - `src/app/components/SavedScenariosView.js` lists saved records and supports
   confirmed deletion.
+- `src/app/components/ScenarioComparisonView.js` compares two saved scenarios
+  using the existing scenario API and stored calculation snapshots.
+- `src/app/scenario-comparison/page.js` provides the Scenario Comparison route.
+- `src/app/lib/scenarioComparison.js` calculates workload, cost, and elasticity
+  differences while treating missing saved data as unavailable.
+- `src/app/lib/estimateWorkload.js` validates REST estimate requests and maps
+  boolean constraints to the existing recommendation input values.
+- `src/app/api/estimate/route.js` calculates a stateless estimate without
+  reading or writing Neon.
 - `src/app/components/ScenarioDetailView.js` displays the saved inputs and
   original recommendation, cost, and simulation results.
 - `src/app/scenario/[id]/page.js` loads an individual scenario directly from
