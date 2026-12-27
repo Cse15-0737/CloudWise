@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import SaveScenarioForm from "./SaveScenarioForm";
 import {
   WORKLOAD_STORAGE_KEY,
   WORKLOAD_UPDATED_EVENT,
@@ -212,6 +213,20 @@ export default function WorkloadConfigurationForm() {
     setShowReview(false);
   }
 
+  function getCurrentWorkload() {
+    return {
+      expectedUsers,
+      hourlyTraffic,
+      storageGb,
+      monthlyTransferGb,
+      osControl,
+      campusData,
+      softwareType,
+      deploymentScope,
+      trafficTemplate: template,
+    };
+  }
+
   function handleSubmit(event) {
     event.preventDefault();
     const clearError = removeSavedWorkload();
@@ -233,17 +248,7 @@ export default function WorkloadConfigurationForm() {
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length === 0) {
-      const workload = {
-        expectedUsers,
-        hourlyTraffic,
-        storageGb,
-        monthlyTransferGb,
-        osControl,
-        campusData,
-        softwareType,
-        deploymentScope,
-        trafficTemplate: template,
-      };
+      const workload = getCurrentWorkload();
 
       try {
         window.sessionStorage.setItem(
@@ -335,6 +340,7 @@ export default function WorkloadConfigurationForm() {
           </p>
         )}
         <SummaryTable values={hourlyTraffic} />
+        <SaveScenarioForm workload={getCurrentWorkload()} />
 
         <div className="form-actions">
           <Link

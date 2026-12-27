@@ -51,7 +51,10 @@ const sections = [
 export default function CloudWiseShell({ children }) {
   const pathname = usePathname();
   const currentSection =
-    sections.find((section) => section.href === pathname) || sections[0];
+    sections.find((section) => section.href === pathname) ||
+    (pathname.startsWith("/scenario/")
+      ? sections.find((section) => section.href === "/saved-scenarios")
+      : sections[0]);
 
   return (
     <div className="app-shell">

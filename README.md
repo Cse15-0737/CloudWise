@@ -5,12 +5,21 @@ user-entered inputs and displays a review summary. Recommendations use
 explainable rules, and the Cost Analysis page calculates simulated monthly
 estimates from the fictional ABES Cloud rate card. The Elasticity Simulator
 replays the reviewed 24-hour traffic pattern and compares fixed and scaled
-PaaS capacity. Reviewed inputs remain in the current browser session.
-Dashboard values remain examples; scenario storage is not implemented.
+PaaS capacity. Reviewed inputs remain in the current browser session. Saved
+scenarios are independent snapshots stored in Neon PostgreSQL.
 
 ## Getting started
 
-Install dependencies and start the development server:
+1. Install the Neon CLI with `npm i -g neon@latest` and authenticate with
+   `neon login`.
+2. For a fresh checkout, run
+   `neon init -y --org-id org-aged-bread-37327108 --project-id curly-cell-35855740 --branch production --services postgres`,
+   then `neon deploy`. Deploy applies `neon.ts` and pulls `DATABASE_URL`
+   (pooled, for app queries) and `DATABASE_URL_UNPOOLED` into `.env.local`.
+   Keep that file private; it is ignored by Git.
+3. If the scenario table has not been created yet, run `database/schema.sql` on
+   the production branch in the Neon SQL Editor.
+4. Install dependencies and start the development server:
 
 ```bash
 npm install
@@ -43,6 +52,20 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
   active capacity, scaling actions, breach hours, and monthly cost comparison.
 - `src/app/lib/elasticitySimulation.js` simulates per-hour PaaS scaling, capacity
   breaches, fixed provisioning waste, and estimated monthly savings.
+- `src/app/lib/scenarioDatabase.js` validates scenario input and performs
+  server-side, parameterized Neon queries.
+- `src/app/api/scenarios/` contains the save, list, retrieve, and delete route
+  handlers.
+- `src/app/components/SaveScenarioForm.js` saves the reviewed workload and its
+  calculated results as a snapshot.
+- `src/app/components/SavedScenariosView.js` lists saved records and supports
+  confirmed deletion.
+- `src/app/components/ScenarioDetailView.js` displays the saved inputs and
+  original recommendation, cost, and simulation results.
+- `src/app/scenario/[id]/page.js` loads an individual scenario directly from
+  Neon when its shareable URL is opened.
+- `database/schema.sql` creates the PostgreSQL `scenarios` table and JSONB
+  columns.
 - `src/app/how-we-decide/page.js` documents rule priority and worked examples.
 - `src/app/globals.css` contains the color variables, dashboard layout, tables,
   and responsive styles.

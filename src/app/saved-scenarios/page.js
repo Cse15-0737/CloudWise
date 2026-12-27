@@ -1,10 +1,5 @@
-import SectionPlaceholder from "../components/SectionPlaceholder";
+import SavedScenariosView from "../components/SavedScenariosView";
 
 export default function SavedScenariosPage() {
-  return (
-    <SectionPlaceholder
-      title="Saved Scenarios"
-      description="Scenario storage and retrieval are not connected; this page is a navigation placeholder."
-    />
-  );
+  return <SavedScenariosView />;
 }

@@ -1468,12 +1468,416 @@ a {
   line-height: 1.5;
 }
 
+.save-scenario-panel,
+.scenario-list-panel,
+.scenario-panel {
+  min-width: 0;
+  border: 1px solid var(--box-edge);
+  background: var(--white);
+}
+
+.save-scenario-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.85fr);
+  gap: 20px;
+  align-items: center;
+  margin: 16px 17px 0;
+  padding: 15px;
+}
+
+.save-scenario-panel h3,
+.scenario-empty-state h3 {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.save-scenario-panel > div > p:last-child {
+  margin: 7px 0 0;
+  color: var(--secondary-text);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.scenario-section-kicker {
+  margin: 0 0 5px;
+  color: var(--secondary-text);
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.save-scenario-form {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+}
+
+.save-scenario-form > label {
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.save-scenario-controls {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.save-scenario-controls .form-control {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.save-scenario-controls .form-button {
+  flex: 0 0 auto;
+}
+
+.form-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.save-scenario-message,
+.scenario-feedback {
+  margin: 4px 0 0;
+  color: var(--dark-text);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.save-scenario-message a {
+  color: #5b4b17;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.save-scenario-error,
+.scenario-feedback-error {
+  color: #b42318;
+}
+
+.scenario-list-panel {
+  overflow: hidden;
+}
+
+.scenario-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.scenario-panel-header h2 {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.scenario-panel-header > span {
+  color: var(--secondary-text);
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+
+.scenario-feedback {
+  padding: 10px 15px;
+  border-bottom: 1px solid var(--border);
+}
+
+.saved-scenario-table {
+  min-width: 1050px;
+}
+
+.scenario-id-cell {
+  max-width: 230px;
+  font-family: var(--mono);
+  font-size: 0.69rem !important;
+  overflow-wrap: anywhere;
+}
+
+.scenario-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.scenario-actions .form-button {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 10px;
+  font-size: 0.73rem;
+}
+
+.scenario-delete-button {
+  border: 1px solid var(--dark-text);
+  background: var(--white);
+  color: var(--dark-text);
+  font: inherit;
+  font-size: 0.73rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.scenario-delete-button:hover {
+  border-color: #b42318;
+  color: #b42318;
+}
+
+.scenario-empty-state {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 24px 17px;
+}
+
+.scenario-empty-state p,
+.scenario-empty-note {
+  margin: 0;
+  color: var(--secondary-text);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.scenario-detail-sections {
+  display: grid;
+  gap: 16px;
+}
+
+.scenario-page-heading {
+  align-items: flex-start;
+}
+
+.scenario-page-heading code {
+  font-family: var(--mono);
+  font-size: 0.82em;
+  overflow-wrap: anywhere;
+}
+
+.scenario-panel {
+  overflow: hidden;
+}
+
+.scenario-panel-header h2 {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.scenario-facts,
+.scenario-simulation-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 7px 16px;
+}
+
+.scenario-facts > div,
+.scenario-simulation-metrics > div {
+  min-width: 0;
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.scenario-facts dt,
+.scenario-simulation-metrics dt {
+  margin-bottom: 5px;
+  color: var(--secondary-text);
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.scenario-facts dd,
+.scenario-simulation-metrics dd {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.scenario-subsection-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 15px 9px;
+  border-top: 1px solid var(--border);
+}
+
+.scenario-subsection-heading h3 {
+  margin: 0;
+  font-size: 0.86rem;
+}
+
+.scenario-subsection-heading > span {
+  color: var(--secondary-text);
+  font-size: 0.72rem;
+}
+
+.scenario-traffic-table {
+  min-width: 360px;
+}
+
+.scenario-traffic-table th[scope="row"] {
+  width: 35%;
+}
+
+.scenario-model-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.scenario-model {
+  min-width: 0;
+  padding: 15px;
+}
+
+.scenario-model + .scenario-model {
+  border-left: 1px solid var(--border);
+}
+
+.scenario-model > h3 {
+  margin: 0 0 7px;
+  font-size: 1.05rem;
+}
+
+.scenario-model > p:not(.scenario-section-kicker, .scenario-warning),
+.scenario-model-detail p,
+.scenario-model-columns li,
+.scenario-model-columns p {
+  color: var(--secondary-text);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.scenario-model > p:not(.scenario-section-kicker, .scenario-warning) {
+  margin: 0 0 10px;
+}
+
+.scenario-model h4 {
+  margin: 0 0 5px;
+  font-size: 0.75rem;
+}
+
+.scenario-model-detail {
+  padding: 9px 0;
+  border-top: 1px solid var(--border);
+}
+
+.scenario-model-detail p {
+  margin: 0;
+}
+
+.scenario-model-detail ul,
+.scenario-model-columns ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.scenario-model-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.scenario-model-columns p {
+  margin: 0;
+}
+
+.scenario-warning {
+  padding: 9px 10px;
+  border-left: 3px solid var(--yellow);
+  background: #fbf8eb;
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.scenario-alternatives {
+  margin-top: 8px;
+}
+
+.scenario-cost-table,
+.scenario-hourly-table,
+.scenario-event-table,
+.scenario-breach-table {
+  min-width: 780px;
+}
+
+.scenario-cost-breakdown {
+  padding: 12px 15px;
+  border-top: 1px solid var(--border);
+}
+
+.scenario-cost-breakdown h3 {
+  margin: 0 0 6px;
+  font-size: 0.82rem;
+}
+
+.scenario-cost-breakdown > p {
+  margin: 8px 0 0;
+  color: var(--secondary-text);
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+.scenario-cost-breakdown ul {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scenario-cost-breakdown li {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.7fr) minmax(0, 1.5fr) auto;
+  gap: 10px;
+  font-size: 0.73rem;
+  line-height: 1.4;
+}
+
+.scenario-cost-breakdown li span:nth-child(2) {
+  color: var(--secondary-text);
+}
+
+.scenario-cost-breakdown li strong {
+  white-space: nowrap;
+}
+
+.scenario-breach-row th,
+.scenario-breach-row td {
+  background: #fbf8eb;
+}
+
+.scenario-simulation-metrics > div:nth-child(n + 5) {
+  border-top: 1px solid var(--border);
+}
+
+.scenario-panel > .table-note {
+  border-top: 1px solid var(--border);
+}
+
 @media (max-width: 1080px) {
   .app-shell {
     grid-template-columns: 218px minmax(0, 1fr);
   }
 
   .simulator-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .scenario-facts,
+  .scenario-simulation-metrics {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
@@ -1609,6 +2013,19 @@ a {
     grid-template-columns: 1fr;
   }
 
+  .save-scenario-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .scenario-model-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .scenario-model + .scenario-model {
+    border-top: 1px solid var(--border);
+    border-left: 0;
+  }
+
   .cost-breakdown-grid {
     grid-template-columns: 1fr;
   }
@@ -1635,6 +2052,13 @@ a {
 
   .simulator-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .scenario-facts,
+  .scenario-simulation-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-right: 11px;
+    padding-left: 11px;
   }
 
   .simulator-metric:nth-child(odd) {
@@ -1689,6 +2113,54 @@ a {
 
   .simulator-panel-header > span {
     text-align: left;
+  }
+
+  .save-scenario-panel {
+    margin: 14px 13px 0;
+    padding: 12px;
+  }
+
+  .save-scenario-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .scenario-panel-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+  }
+
+  .scenario-subsection-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .scenario-model {
+    padding: 12px;
+  }
+
+  .scenario-model-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .scenario-cost-breakdown {
+    padding-right: 11px;
+    padding-left: 11px;
+  }
+
+  .scenario-cost-breakdown li {
+    grid-template-columns: 1fr auto;
+    gap: 4px 8px;
+  }
+
+  .scenario-cost-breakdown li span:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 
   .simulator-metric {
