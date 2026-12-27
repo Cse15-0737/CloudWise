@@ -8,6 +8,22 @@ replays the reviewed 24-hour traffic pattern and compares fixed and scaled
 PaaS capacity. Reviewed inputs remain in the current browser session. Saved
 scenarios are independent snapshots stored in Neon PostgreSQL.
 
+The On-Premise Break-Even and Hybrid Infrastructure pages reuse the reviewed
+workload and the existing ABES Cloud cost engine. Break-even keeps hardware
+purchase cost separate from monthly operating cost and includes shared storage
+and transfer charges on both sides. The hybrid planner splits the selected
+IaaS tier's monthly instance-hours and applies the reserved discount only to
+the reserved share. Both are estimates based on fictional prices.
+The cumulative break-even projection assumes the initial hardware purchase is
+made once and does not model hardware replacement during the selected horizon.
+
+Open a saved scenario to download a PDF report. The report uses that saved
+scenario's original workload, recommendation, cost, and elasticity snapshots.
+Its break-even tables use the ABES hardware and upkeep assumptions; its hybrid
+section is an explicitly illustrative 50% reserved / 50% on-demand split.
+Report generation is local in the browser and does not include database or
+environment credentials.
+
 ## Getting started
 
 1. Install the Neon CLI with `npm i -g neon@latest` and authenticate with
@@ -27,6 +43,10 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+Run `npm test` for the focused estimate, scenario-comparison, break-even,
+hybrid, and PDF tests. `npm run lint` checks the source, and `npm run build`
+creates the production build.
 
 ## REST estimate API
 
@@ -211,7 +231,20 @@ details.
 - `src/app/api/estimate/route.js` calculates a stateless estimate without
   reading or writing Neon.
 - `src/app/components/ScenarioDetailView.js` displays the saved inputs and
-  original recommendation, cost, and simulation results.
+  original recommendation, cost, and simulation results, with a PDF report
+  download action.
+- `src/app/lib/breakEvenAnalysis.js` calculates initial on-premise investment,
+  monthly operating savings, break-even period, and cumulative expenditure.
+- `src/app/break-even-analysis/page.js` and
+  `src/app/components/BreakEvenAnalysisView.js` provide the break-even page and
+  its cumulative cost chart and table.
+- `src/app/lib/hybridInfrastructure.js` validates allocations and compares
+  mixed reserved/on-demand IaaS costs with the full alternatives.
+- `src/app/hybrid-infrastructure/page.js` and
+  `src/app/components/HybridInfrastructureView.js` provide the hybrid planner.
+- `src/app/lib/scenarioPdfReport.js` creates printable PDF reports from saved
+  scenario snapshots; `src/app/components/DownloadScenarioReportButton.js`
+  triggers the browser download.
 - `src/app/scenario/[id]/page.js` loads an individual scenario directly from
   Neon when its shareable URL is opened.
 - `database/schema.sql` creates the PostgreSQL `scenarios` table and JSONB

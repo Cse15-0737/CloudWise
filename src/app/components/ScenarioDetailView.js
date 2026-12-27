@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { formatNumber, formatRupees } from "../lib/costCalculations";
+import DownloadScenarioReportButton from "./DownloadScenarioReportButton";
 
 function formatCreatedAt(value) {
   const date = new Date(value);
@@ -452,12 +453,15 @@ export default function ScenarioDetailView({ scenario }) {
             Created {formatCreatedAt(scenario.createdAt)}
           </p>
         </div>
-        <Link
-          className="form-button form-button-secondary"
-          href="/saved-scenarios"
-        >
-          All Saved Scenarios
-        </Link>
+        <div className="scenario-page-actions">
+          <DownloadScenarioReportButton scenario={scenario} />
+          <Link
+            className="form-button form-button-secondary"
+            href="/saved-scenarios"
+          >
+            All Saved Scenarios
+          </Link>
+        </div>
       </div>
       <p className="demo-notice">
         This page displays the original saved input and computed results.

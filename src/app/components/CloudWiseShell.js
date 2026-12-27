@@ -29,6 +29,18 @@ const sections = [
     subtitle: "Monthly cloud cost comparison workspace",
   },
   {
+    href: "/break-even-analysis",
+    label: "On-Premise Break-Even",
+    title: "On-Premise Break-Even",
+    subtitle: "Investment recovery estimate using ABES Cloud rates",
+  },
+  {
+    href: "/hybrid-infrastructure",
+    label: "Hybrid Infrastructure",
+    title: "Hybrid Infrastructure",
+    subtitle: "Reserved and on-demand IaaS cost planning",
+  },
+  {
     href: "/elasticity-simulator",
     label: "Elasticity Simulator",
     title: "Elasticity Simulator",
