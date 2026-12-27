@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { calculateMonthlyCosts, formatNumber, formatRupees } from "../lib/costCalculations";
 import { calculateHybridInfrastructure } from "../lib/hybridInfrastructure";
-import { useReviewedWorkload } from "../lib/useReviewedWorkload";
+import { useReviewedWorkload } from "../hooks/useReviewedWorkload";
 
 function WorkloadUnavailable({ status, errors }) {
   if (status === "loading") {

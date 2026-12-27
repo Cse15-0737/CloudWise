@@ -5,7 +5,7 @@ import {
   getWorkloadInputErrors,
   WORKLOAD_STORAGE_KEY,
   WORKLOAD_UPDATED_EVENT,
-} from "./recommendations";
+} from "../lib/recommendations";
 
 export function useReviewedWorkload() {
   const [result, setResult] = useState({

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { calculateMonthlyCosts, formatNumber, formatRupees } from "../lib/costCalculations";
 import { getBreakEvenAnalysis } from "../lib/breakEvenAnalysis";
-import { useReviewedWorkload } from "../lib/useReviewedWorkload";
+import { useReviewedWorkload } from "../hooks/useReviewedWorkload";
 
 const CLOUD_OPTIONS = [
   { id: "on-demand-iaas", name: "On-demand IaaS" },

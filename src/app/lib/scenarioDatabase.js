@@ -64,6 +64,11 @@ function getSqlClient() {
   return sqlClient;
 }
 
+export async function checkDatabaseConnection() {
+  const sql = getSqlClient();
+  await sql`SELECT 1`;
+}
+
 function normalizeWorkload(workload) {
   return {
     expectedUsers: String(workload.expectedUsers),
